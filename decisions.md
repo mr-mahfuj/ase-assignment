@@ -86,8 +86,14 @@ These runs used `split` and `whole` from `config.yaml`. Latency is the local CPU
 
 | drop_superseded | Recall@10 | stale | Questions that changed (from --misses) |
 |-----------------|----------:|------:|----------------------------------------|
-| false | | | |
-| true | | | |
+| false | 0.76 | 0.07 | `q031` found its notice at rank 1. |
+| true | 0.73 | 0.00 | `q031` became the only new miss. No previous misses were recovered. |
+
+These runs used `split`, `whole`, and `bm25` from `config.yaml`. Overall MRR went from 0.67 to 0.66. The stale slice recall went from 1.00 to 0.67.
+
+- `q031` asks for the CSE 4101 midterm date. IIT-2026-088 gives 14 December at 10:00 AM in Room 302. IIT-2026-117 moves CSE 4115 to 15 December and explicitly keeps the other exams on the original schedule. Hiding IIT-2026-088 removes the CSE 4101 date from retrieval.
+- `q029` asks for the CSE 4115 midterm room. Hiding the old schedule moved the revised notice IIT-2026-117 from rank 2 to rank 1.
+- `q016` asks about semester fees in Bangla. Hiding IIT-2026-064 removed the obsolete 17,000 BDT BSSE fee from the results. The English revision IIT-2026-102 lists 18,500 BDT, and both runs missed it.
 
 **I chose:**
 **Because:**
