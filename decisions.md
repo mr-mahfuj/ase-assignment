@@ -48,9 +48,15 @@ no-answer = share of no-answer questions where search returned nothing.  stale =
 
 | Option | Recall@10 | MRR | Slices that changed |
 |--------|----------:|----:|---------------------|
-| whole (my D1) | | | |
-| heading | | | |
-| heading + add_title | | | |
+| whole (my D1) | 0.76 | 0.67 | Reference run with `tokenizer: split` |
+| heading | 0.79 | 0.68 | Banglish recall +0.20 and MRR +0.03. Date recall +0.10 and MRR +0.10. Course code MRR +0.10 and table MRR −0.12. |
+| heading + add_title | 0.79 | 0.67 | Banglish recall +0.20. Date recall +0.10 and MRR +0.23. Course code MRR +0.03, stale slice MRR −0.27, and table MRR −0.17. |
+
+| Option | No-answer | Stale |
+|--------|----------:|------:|
+| whole | 0.60 | 0.07 |
+| heading | 0.60 | 0.07 |
+| heading + add_title | 0.40 | 0.09 |
 
 **I chose:**
 **Because:**
