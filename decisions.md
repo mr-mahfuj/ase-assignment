@@ -66,9 +66,17 @@ no-answer = share of no-answer questions where search returned nothing.  stale =
 
 | Option | Recall@10 | MRR | ms / query | bangla→english recall |
 |--------|----------:|----:|-----------:|----------------------:|
-| bm25 | | | | |
-| dense | | | | |
-| hybrid | | | | |
+| bm25 | 0.76 | 0.67 | 0.3 | 0.00 |
+| dense | 0.78 | 0.71 | 26.4 | 0.33 |
+| hybrid | 0.78 | 0.70 | 26.7 | 0.17 |
+
+These runs used `split` and `whole` from `config.yaml`. Latency is the local CPU average per query, excluding model download, loading, and indexing.
+
+| Option | Date recall | Table MRR | No-answer | Stale |
+|--------|------------:|----------:|----------:|------:|
+| bm25 | 0.40 | 0.88 | 0.60 | 0.07 |
+| dense | 0.20 | 0.88 | 0.00 | 0.13 |
+| hybrid | 0.40 | 1.00 | 0.00 | 0.13 |
 
 **I chose:**
 **Because:**
