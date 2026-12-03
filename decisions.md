@@ -7,17 +7,38 @@ Repository URL:
 ## Baseline
 
 ```
-paste the output of: python -m retrieval.report --save baseline
+questions 50   Recall@10 0.76   MRR 0.67   no-answer 0.60   stale 0.07   0.4 ms/query
+
+slice              n   recall      MRR
+bangla             6     1.00     0.83
+bangla→english     6     0.00     0.00
+banglish           5     0.60     0.50
+course_code        5     1.00     0.77
+date               5     0.40     0.27
+english            8     1.00     1.00
+permission         3     1.00     1.00
+stale              3     1.00     1.00
+table              4     1.00     0.88
+
+recall = share of questions whose notice is in the top 10.  MRR = how near the top (1.0 = always first).
+no-answer = share of no-answer questions where search returned nothing.  stale = an old, replaced notice came first.
 ```
 
 ## D1. Tokenizer
 
 | Option | Recall@10 | MRR | Slices that changed |
 |--------|----------:|----:|---------------------|
-| split (baseline) |0.7555555555555555 |0.6703703703703703 | |
-| words | | | |
-| stem | | | |
-| ngrams | | | |
+| split (baseline) | 0.76 | 0.67 | Reference run |
+| words | 0.77 | 0.67 | Date recall +0.10 and MRR +0.02. Table MRR −0.06. |
+| stem | 0.77 | 0.67 | Date recall +0.10 and MRR +0.02. Table MRR −0.06. |
+| ngrams | 0.77 | 0.71 | Date recall +0.10 and MRR +0.17. Bangla MRR +0.08, course code MRR +0.13, and table MRR −0.07. |
+
+| Option | No-answer | Stale |
+|--------|----------:|------:|
+| split | 0.60 | 0.07 |
+| words | 0.20 | 0.07 |
+| stem | 0.20 | 0.04 |
+| ngrams | 0.00 | 0.13 |
 
 **I chose:**
 **Because:**
