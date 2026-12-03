@@ -102,15 +102,26 @@ These runs used `split`, `whole`, and `bm25` from `config.yaml`. Overall MRR wen
 
 ## My 10 new test questions
 
-| qid | question | must find | slice | my final config finds it? |
-|-----|----------|-----------|-------|---------------------------|
-| s001 | | | | |
+Ranks below were measured with the current `config.yaml` (`split`, `whole`, `bm25`, and `drop_superseded: false`).
 
-The one(s) my final config still gets wrong, and why:
+| qid | Difficulty | Question | Must find | Slice | Rank in top 10 |
+|-----|------------|----------|-----------|-------|---------------:|
+| s001 | Easy | MSSE admission application fee for Spring 2027 | IIT-2026-090 | english | 1 |
+| s002 | Easy | শীতকালীন সেমিস্টারের কোর্স নিবন্ধনের সময় কোন রশিদ আপলোড করতে হবে? | IIT-2026-115 | bangla | 1 |
+| s003 | Easy | What grade do I need to apply as a teaching assistant for CSE 3105? | IIT-2026-087 | course_code | 2 |
+| s004 | Easy | SPL-3 demo video koy minute er hote hobe? | IIT-2026-112 | banglish | 1 |
+| s005 | Easy | What is the fee for MSSE semester 1 in the revised 2026-27 fee table? | IIT-2026-102 | table | 1 |
+| s006 | Medium | পরিচয়পত্র হারিয়ে গেলে থানার কোন কাগজ জমা দিতে হবে? | IIT-2026-107 | bangla | 1 |
+| s007 | Medium | Which lab assessment is scheduled for 22 December 2026? | IIT-2026-096 | date | 1 |
+| s008 | Medium | library book overdue thakle admit card pabo? | IIT-2026-098 | banglish | 1 |
+| s009 | Medium | Where should course teachers upload the 6th semester supplementary exam grades? | IIT-2026-127 | permission | 1 |
+| s010 | Medium | অষ্টম সেমিস্টারের ইন্টার্নশিপে কত দিন পরপর অগ্রগতি প্রতিবেদন জমা দিতে হবে? | IIT-2026-100 | bangla→english | Miss |
+
+`s010` asks how often eighth-semester interns must submit progress reports. IIT-2026-100 says they are due every two weeks. The configured BM25 retriever matches tokens, and the Bangla query shares no tokens with the English notice. The top results were IIT-2026-107, IIT-2026-064, and IIT-2026-105.
 
 ## My own test
 
-Which test I wrote in `tests/test_examples.py`, and did it fail before the change?
+`test_lab_room_question_finds_winter_semester_assignments` checks that a student searching for the CSE 2202 lab assignment finds IIT-2026-091 within the top three results. It passed on its first run, capturing behavior already supported by the current configuration.
 
 ## Final result
 
@@ -122,4 +133,4 @@ paste the output of: python -m retrieval.report --compare baseline   (final conf
 
 | What I asked the agent for | Test or number I checked first | What I checked after |
 |----------------------------|--------------------------------|----------------------|
-| | | |
+| Add ten labelled questions and one retrieval test | The 50-question report gave Recall@10 of 0.756. The original suite had 10 passing tests and one skipped example. | Nine new questions found their notice in the top ten. The 60-question report gave Recall@10 of 0.782, which is the updated CI gate baseline. The new lab assignment test passed. |

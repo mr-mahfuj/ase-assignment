@@ -48,3 +48,13 @@
 {"qid": "q048", "query": "convocation gown collection", "user_role": "student", "relevant": [], "slice": "no_answer"}
 {"qid": "q049", "query": "CSE 4115 midterm date", "user_role": "student", "relevant": ["IIT-2026-117"], "slice": "stale"}
 {"qid": "q050", "query": "BSSE semester fee amount", "user_role": "student", "relevant": ["IIT-2026-102"], "slice": "stale"}
+{"qid": "s001", "query": "MSSE admission application fee for Spring 2027", "user_role": "student", "relevant": ["IIT-2026-090"], "slice": "english"}
+{"qid": "s002", "query": "শীতকালীন সেমিস্টারের কোর্স নিবন্ধনের সময় কোন রশিদ আপলোড করতে হবে?", "user_role": "student", "relevant": ["IIT-2026-115"], "slice": "bangla"}
+{"qid": "s003", "query": "What grade do I need to apply as a teaching assistant for CSE 3105?", "user_role": "student", "relevant": ["IIT-2026-087"], "slice": "course_code"}
+{"qid": "s004", "query": "SPL-3 demo video koy minute er hote hobe?", "user_role": "student", "relevant": ["IIT-2026-112"], "slice": "banglish"}
+{"qid": "s005", "query": "What is the fee for MSSE semester 1 in the revised 2026-27 fee table?", "user_role": "student", "relevant": ["IIT-2026-102"], "slice": "table"}
+{"qid": "s006", "query": "পরিচয়পত্র হারিয়ে গেলে থানার কোন কাগজ জমা দিতে হবে?", "user_role": "student", "relevant": ["IIT-2026-107"], "slice": "bangla"}
+{"qid": "s007", "query": "Which lab assessment is scheduled for 22 December 2026?", "user_role": "student", "relevant": ["IIT-2026-096"], "slice": "date"}
+{"qid": "s008", "query": "library book overdue thakle admit card pabo?", "user_role": "student", "relevant": ["IIT-2026-098"], "slice": "banglish"}
+{"qid": "s009", "query": "Where should course teachers upload the 6th semester supplementary exam grades?", "user_role": "faculty", "relevant": ["IIT-2026-127"], "slice": "permission"}
+{"qid": "s010", "query": "অষ্টম সেমিস্টারের ইন্টার্নশিপে কত দিন পরপর অগ্রগতি প্রতিবেদন জমা দিতে হবে?", "user_role": "student", "relevant": ["IIT-2026-100"], "slice": "bangla→english"}
