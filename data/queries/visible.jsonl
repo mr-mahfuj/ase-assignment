@@ -57,4 +57,4 @@
 {"qid": "s007", "query": "Which lab assessment is scheduled for 22 December 2026?", "user_role": "student", "relevant": ["IIT-2026-096"], "slice": "date"}
 {"qid": "s008", "query": "library book overdue thakle admit card pabo?", "user_role": "student", "relevant": ["IIT-2026-098"], "slice": "banglish"}
 {"qid": "s009", "query": "Where should course teachers upload the 6th semester supplementary exam grades?", "user_role": "faculty", "relevant": ["IIT-2026-127"], "slice": "permission"}
-{"qid": "s010", "query": "অষ্টম সেমিস্টারের ইন্টার্নশিপে কত দিন পরপর অগ্রগতি প্রতিবেদন জমা দিতে হবে?", "user_role": "student", "relevant": ["IIT-2026-100"], "slice": "bangla→english"}
+{"qid": "s010", "query": "বিএসএসইর মেধাবৃত্তির ফর্মের সঙ্গে আগের সেমিস্টারের কোন কাগজটা দিতে হবে?", "user_role": "student", "relevant": ["IIT-2026-131"], "slice": "bangla→english"}
